@@ -14,7 +14,7 @@ Native AppKit menu-bar app. Click the focused app’s Dock icon to minimize; cli
 ## Rules
 
 1. Do not commit `signing/`, `*.p12`, `*.cer`, `*.keychain-db`, or logs.
-2. Do not merge PRs. Leave them for a human.
+2. For owner-assigned work, finish top to bottom — code, checks, PR via `gh` CLI, CI, and merge once green — without pausing for permission menus or partial "Next Up" waves. Leave external third-party contributor PRs for owner review.
 3. Do not force-push `main` unless the tree on GitHub is missing the app (the 2026-08-19 incident). Prefer `--force-with-lease` and only then.
 4. Public clone + `./scripts/build.sh` must work on Apple silicon macOS 13+. If you add a source file, CI’s compile-check must still pass.
 5. Accessibility is bound to the code signature. Rebuilding with a new identity breaks permissions until the user toggles them off/on.
@@ -27,7 +27,7 @@ Native AppKit menu-bar app. Click the focused app’s Dock icon to minimize; cli
 When Grok Bot is asked to maintain this repo:
 
 - **New issue:** label `bug` / `enhancement` / `question`. Reply once with a short confirmation or a clarifying question. Close obvious duplicates and spam.
-- **New or updated PR:** compile locally or wait for CI. Review for signing-key leaks, hardcoded `/Users/mac` paths that break other machines, and behavior regressions. Comment; do not merge.
+- **New or updated PR:** compile locally or wait for CI. Review for signing-key leaks, hardcoded `/Users/mac` paths that break other machines, and behavior regressions. For external contributor PRs: comment; do not merge. For owner-requested work, merge via `gh` CLI once CI passes.
 - **CI red:** fix compile errors on a branch and push. Do not rewrite `main` history.
 - **README / clone URL drift:** keep `https://github.com/Astucore-ai/docktap` as the canonical remote.
 - Notify the owner only for security reports, permission-model changes, or anything that needs a notarized release.
